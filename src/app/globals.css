@@ -198,7 +198,7 @@ html[data-hero-font="bebas"] .hero { --hf: var(--font-bebas-local), "Arial Narro
   gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start;
 }
 .about-figure { display: flex; justify-content: center; }
-.selbox { position: relative; width: min(100%, 280px); aspect-ratio: 450 / 800; border: 2px solid var(--red); margin: 14px; }
+.selbox { position: relative; width: min(100%, 280px); aspect-ratio: 1087 / 1447; border: 2px solid var(--red); margin: 14px; }
 /* Drag-to-rotate figure: four stacked photos, blended by angle (see Turntable.tsx). */
 .selbox-turn { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: 4px; }
 .selbox-turn[data-drag] { cursor: grabbing; }
@@ -534,9 +534,9 @@ html[data-site-font="acumin"] .hero-year { letter-spacing: .06em; }
 .adm input[type="color"] { padding: .15rem; height: 2.4rem; }
 .adm-icon { width: 64px; height: 64px; object-fit: contain; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 14px 14px; border: 1px solid #bbb; border-radius: 8px; }
 
-/* About figure: the turntable video, cropped to hide its black bars */
+/* About figure: static transparent portrait (about-suit.webp) */
 .selbox-vid { position: absolute; inset: 0; overflow: hidden; }
-.selbox-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* transparent clip: the page paper shows through */
+.selbox-vid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* transparent cutout: the page paper shows through */
 
 .adm-svc { grid-template-columns: 1fr auto; align-items: end; }
 
