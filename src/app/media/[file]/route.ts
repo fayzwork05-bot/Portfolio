@@ -16,7 +16,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   if (blobOn()) {
     // files live in Vercel Blob: send the browser there (it handles Range requests for video itself)
     const b = await head(`uploads/${file}`, blobAuth()).catch(() => null);
-    return b ? Response.redirect(b.url, 307) : new Response("Not found", { status: 404 });
+    return b ? new Response(null, { status: 307, headers: { Location: b.url, "Cache-Control": "public, max-age=31536000, immutable" } }) : new Response("Not found", { status: 404 });
   }
   const full = path.join(UPLOADS, file);
   const stat = await fs.stat(full).catch(() => null);

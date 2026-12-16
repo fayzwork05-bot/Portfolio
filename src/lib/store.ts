@@ -12,11 +12,12 @@ export const UPLOADS = path.join(DIR, "uploads");
 const FILE = path.join(DIR, "content.json");
 
 const BLOB_FILE = "content.json";
+let blobUrl: string | undefined;
 
 export async function getContent(): Promise<Content> {
   try {
     const raw = blobOn()
-      ? await (await fetch(`${(await head(BLOB_FILE, blobAuth())).url}?t=${Date.now()}`, { cache: "no-store" })).json() // a fresh URL each time skips the CDN cache
+      ? await (await fetch(`${(blobUrl ??= (await head(BLOB_FILE, blobAuth())).url)}?t=${Date.now()}`, { cache: "no-store" })).json() // a fresh URL each time skips the CDN cache
       : JSON.parse(await fs.readFile(FILE, "utf8"));
     const r = normalizeStored(raw);
     if (r) return r;

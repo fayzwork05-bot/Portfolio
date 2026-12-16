@@ -5,8 +5,8 @@ import { site } from "@/data/site";
 import "./globals.css";
 
 // Hero lettering candidates supplied by the client (OFL, single weight 400): src/fonts/*.ttf
-const anton = localFont({ src: "../fonts/Anton-Regular.ttf", weight: "400", variable: "--font-anton", display: "swap" });
-const bebasLocal = localFont({ src: "../fonts/BebasNeue-Regular.ttf", weight: "400", variable: "--font-bebas-local", display: "swap" });
+const anton = localFont({ src: "../fonts/Anton-Regular.ttf", weight: "400", variable: "--font-anton", display: "swap", preload: false });
+const bebasLocal = localFont({ src: "../fonts/BebasNeue-Regular.ttf", weight: "400", variable: "--font-bebas-local", display: "swap", preload: false });
 const league = League_Gothic({ subsets: ["latin"], variable: "--font-league", display: "swap" });
 const days = Days_One({ subsets: ["latin"], weight: "400", variable: "--font-days", display: "swap" });
 const dela = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-dela", display: "swap" });

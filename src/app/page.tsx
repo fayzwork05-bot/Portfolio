@@ -65,7 +65,7 @@ export default async function Home() {
               OLIO
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mhero-face" src="/portrait/ink.webp" alt="" width={1130} height={955} />
+            <img className="mhero-face" src="/portrait/ink.webp" loading="lazy" alt="" width={1130} height={955} />
             <Sparkle className="mhero-spark" />
             <Quatrefoil className="mhero-club" />
             <p className="mhero-cap2">
@@ -84,7 +84,7 @@ export default async function Home() {
             <div className="about-figure">
               <div className="selbox">
                 <div className="selbox-vid">
-                  <img src="/portrait/about-suit.webp" width={1087} height={1447} alt={`${site.name}, full length`} />
+                  <img src="/portrait/about-suit.webp" loading="lazy" width={1087} height={1447} alt={`${site.name}, full length`} />
                 </div>
                 <i className="h h-tl" />
                 <i className="h h-tr" />
